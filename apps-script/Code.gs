@@ -10,7 +10,7 @@ function doPost(e) {
   var message = String(d.message || '').slice(0, 5000) || '(ללא הודעה)';
   if (!name || !contact) return ContentService.createTextOutput('missing');
 
-  var body = 'שם: ' + name + '\n' + 'מייל או נייד: ' + contact + '\n\n' + message;
+  var body = 'שם: ' + name + '\n' + 'מייל או וואטסאפ: ' + contact + '\n\n' + message;
   var opts = { name: 'כתובת אנושית בעולם הבוטים' };
   if (d.isMail) opts.replyTo = contact;
   MailApp.sendEmail(TO, 'פנייה חדשה מהאתר: ' + name, body, opts);

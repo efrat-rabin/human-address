@@ -6,7 +6,7 @@
   var css = `
   .bk-overlay{position:fixed;inset:0;background:rgba(27,33,71,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}
   .bk-overlay.open{display:flex}
-  .bk-box{direction:rtl;font-family:'Assistant',sans-serif;color:#1B2147;background:#FBFAF7;border-radius:24px;max-width:480px;width:100%;box-sizing:border-box;padding:32px 28px;position:relative;box-shadow:0 20px 60px rgba(27,33,71,.3);max-height:calc(100vh - 32px);overflow:auto}
+  .bk-box{direction:rtl;font-family:'Assistant',sans-serif;color:#1B2147;background:#FBFAF7;border-radius:24px;max-width:480px;width:100%;box-sizing:border-box;padding:32px 28px;position:relative;box-shadow:0 20px 60px rgba(27,33,71,.3);max-height:calc(100vh - 32px);overflow-y:auto;overflow-x:hidden}
   .bk-box h2{font-family:'Rubik',sans-serif;font-size:28px;margin:0 0 6px}
   .bk-box p.bk-sub{margin:0 0 20px;color:#3D4466;font-size:17px}
   .bk-close{position:absolute;top:14px;left:14px;background:none;border:0;font-size:28px;line-height:1;color:#3D4466;cursor:pointer;padding:6px}
@@ -21,7 +21,7 @@
   .bk-send:disabled{opacity:.6;cursor:default}
   .bk-msg{text-align:center;padding:24px 0 8px}
   .bk-msg h2{margin-bottom:10px}
-  .bk-hp{position:absolute;left:-9999px}
+  .bk-hp{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden}
   `;
 
   var html = `
@@ -36,12 +36,12 @@
         <span class="bk-err"></span>
       </div>
       <div class="bk-field">
-        <label for="bk-contact">מייל או נייד</label>
+        <label for="bk-contact">מייל או מספר לוואטסאפ</label>
         <input id="bk-contact" name="contact" type="text" inputmode="email" autocomplete="email" dir="ltr" style="text-align:right" required>
         <span class="bk-err"></span>
       </div>
       <div class="bk-field">
-        <label for="bk-text">מה תרצי לכתוב או לשאול?</label>
+        <label for="bk-text">רוצה להוסיף משהו?</label>
         <textarea id="bk-text" name="message"></textarea>
       </div>
       <input class="bk-hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
@@ -88,7 +88,7 @@
       var ok = true;
       if (!name.value.trim()) { setErr(name, 'נא למלא שם'); ok = false; } else setErr(name, '');
       var c = contact.value.trim();
-      if (!c) { setErr(contact, 'נא למלא מייל או מספר נייד'); ok = false; }
+      if (!c) { setErr(contact, 'נא למלא מייל או מספר לוואטסאפ'); ok = false; }
       else if (c.indexOf('@') >= 0 ? !EMAIL.test(c) : !phoneOk(c)) {
         setErr(contact, c.indexOf('@') >= 0 ? 'כתובת המייל לא תקינה' : 'מספר הטלפון לא תקין'); ok = false;
       } else setErr(contact, '');
