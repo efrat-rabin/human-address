@@ -7,7 +7,7 @@ function doPost(e) {
   var d = JSON.parse(e.postData.contents);
   var name = String(d.name || '').slice(0, 200);
   var contact = String(d.contact || '').slice(0, 200);
-  var message = String(d.message || '').slice(0, 5000) || '(ללא הודעה)';
+  var message = String(d.message || '').slice(0, 400) || '(ללא הודעה)';
   if (!name || !contact) return ContentService.createTextOutput('missing');
 
   var body = 'שם: ' + name + '\n' + 'מייל או וואטסאפ: ' + contact + '\n\n' + message;

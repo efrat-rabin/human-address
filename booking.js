@@ -17,6 +17,7 @@
   .bk-field input:focus,.bk-field textarea:focus{outline:none;border-color:#1F7A70;box-shadow:0 0 0 3px rgba(31,122,112,.15)}
   .bk-field.bk-bad input{border-color:#C0392B}
   .bk-err{color:#C0392B;font-size:14px;min-height:0}
+  .bk-count{font-size:13px;color:#6B7090;align-self:flex-end;direction:ltr}
   .bk-send{width:100%;background:#C9532A;color:#FFFFFF;border:0;border-radius:999px;font:inherit;font-weight:700;font-size:19px;padding:15px;cursor:pointer;margin-top:6px}
   .bk-send:disabled{opacity:.6;cursor:default}
   .bk-msg{text-align:center;padding:24px 0 8px}
@@ -42,7 +43,8 @@
       </div>
       <div class="bk-field">
         <label for="bk-text">רוצה להוסיף משהו?</label>
-        <textarea id="bk-text" name="message"></textarea>
+        <textarea id="bk-text" name="message" maxlength="400"></textarea>
+        <span class="bk-count" aria-live="polite">0/400</span>
       </div>
       <input class="bk-hp" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
       <button type="submit" class="bk-send">שליחה</button>
@@ -101,6 +103,10 @@
     ov.querySelector('.bk-close').addEventListener('click', close);
     ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov.classList.contains('open')) close(); });
+    var count = ov.querySelector('.bk-count');
+    function upd() { count.textContent = text.value.length + '/400'; }
+    text.addEventListener('input', upd);
+    form.addEventListener('reset', function () { setTimeout(upd, 0); });
     name.addEventListener('input', function () { if (name.closest('.bk-bad')) validate(); });
     contact.addEventListener('input', function () { if (contact.closest('.bk-bad')) validate(); });
 
