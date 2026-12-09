@@ -117,7 +117,7 @@
       .then(function () {
         form.reset(); form.hidden = true; done.hidden = false;
       }).catch(function () {
-        general.textContent = 'משהו השתבש בשליחה. אפשר לנסות שוב, או לשלוח הודעה בוואטסאפ.';
+        general.textContent = 'משהו השתבש בשליחה. אפשר לנסות שוב, או לכתוב לי ישירות למייל.';
       }).finally(function () { send.disabled = false; send.textContent = 'שליחה'; });
     });
   }
