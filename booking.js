@@ -1,7 +1,7 @@
 /* Booking form: opens a dialog from every "לקביעת מפגש" button and sends it to a Google Apps Script that emails it from Gmail. */
 (function () {
   // URL of the Google Apps Script web app (apps-script/Code.gs) that emails each request from the owner's Gmail.
-  var SCRIPT_URL = 'PASTE_APPS_SCRIPT_URL_HERE';
+  var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz8qJeefqjiVZxEfU0M801HinnLopo6K0vTtUgorIwVGp7vJMCas_1bG1xuQbDnIy33pw/exec';
 
   var css = `
   .bk-overlay{position:fixed;inset:0;background:rgba(27,33,71,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}
