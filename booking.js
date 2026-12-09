@@ -1,7 +1,7 @@
-/* Booking form: opens a dialog from every "לקביעת מפגש" button and sends it by email via Web3Forms. */
+/* Booking form: opens a dialog from every "לקביעת מפגש" button and sends it to a Google Apps Script that emails it from Gmail. */
 (function () {
-  // Web3Forms access key: created at https://web3forms.com with the address that should receive the messages.
-  var ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
+  // URL of the Google Apps Script web app (apps-script/Code.gs) that emails each request from the owner's Gmail.
+  var SCRIPT_URL = 'PASTE_APPS_SCRIPT_URL_HERE';
 
   var css = `
   .bk-overlay{position:fixed;inset:0;background:rgba(27,33,71,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}
@@ -109,22 +109,12 @@
       general.textContent = '';
       if (!validate()) return;
       var c = contact.value.trim(), isMail = c.indexOf('@') >= 0;
-      var data = {
-        access_key: ACCESS_KEY,
-        subject: 'פנייה חדשה מהאתר: ' + name.value.trim(),
-        from_name: 'כתובת אנושית בעולם הבוטים',
-        name: name.value.trim(),
-        'מייל או נייד': c,
-        message: text.value.trim() || '(ללא הודעה)',
-        botcheck: form.botcheck.checked
-      };
-      if (isMail) data.replyto = c;
+      if (form.botcheck.checked) { form.hidden = true; done.hidden = false; return; }
+      var data = { name: name.value.trim(), contact: c, isMail: isMail, message: text.value.trim() };
       send.disabled = true; send.textContent = 'שולחת...';
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(data)
-      }).then(function (r) { return r.json(); }).then(function (res) {
-        if (!res.success) throw new Error(res.message);
+      // Apps Script does not send CORS headers, so the reply can't be read: a request that reaches Google counts as sent.
+      fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+      .then(function () {
         form.reset(); form.hidden = true; done.hidden = false;
       }).catch(function () {
         general.textContent = 'משהו השתבש בשליחה. אפשר לנסות שוב, או לשלוח הודעה בוואטסאפ.';
