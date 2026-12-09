@@ -1,7 +1,7 @@
 // Receives the landing-page booking form and emails it from the Gmail account that owns this script.
 // Deploy: Deploy > New deployment > Web app, Execute as: Me, Who has access: Anyone.
 
-var TO = 'YOUR_EMAIL@gmail.com'; // where requests should arrive
+var TO = 'efrat.human.address@gmail.com'; // where requests should arrive
 
 function doPost(e) {
   var d = JSON.parse(e.postData.contents);
